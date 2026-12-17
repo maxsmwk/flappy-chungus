@@ -8,9 +8,7 @@ func _ready() -> void:
 	input_pickable = true
 	
 
-
-
-func _on_mouse_entered() -> void:
-	while input_pickable:
-		if Input.is_action_just_pressed("click"):
-			print('click')
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("click"):
+		menu.hide()
+		

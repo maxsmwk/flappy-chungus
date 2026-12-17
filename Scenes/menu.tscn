@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dkd1es1jur1jf" path="res://Graphics/Text/PermanentMarker-Regular.ttf" id="1_158mb"]
 [ext_resource type="Texture2D" uid="uid://w4uyk01r8llu" path="res://Graphics/Sprites/flappychungusmenubackground.png" id="2_wwsa2"]
-[ext_resource type="Script" uid="uid://dbp6hduvwkout" path="res://Scripts/static_body_2d.gd" id="3_jsrd8"]
+[ext_resource type="Script" uid="uid://dbp6hduvwkout" path="res://Scripts/menu.gd" id="3_jsrd8"]
 [ext_resource type="Texture2D" uid="uid://di4lyfy8ndfr" path="res://Graphics/Buttons/playbutton.png" id="4_wbdvm"]
 
 [sub_resource type="GDScript" id="GDScript_q3rjx"]
