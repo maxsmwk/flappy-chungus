@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bbeyoks4jwe43" path="res://Scenes/fancy_chungus.tscn" id="1_yx7mw"]
 [ext_resource type="Texture2D" uid="uid://cklkkmknnysbv" path="res://Graphics/Sprites/citybackground.jpg" id="2_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="3_ykeeq"]
+[ext_resource type="AudioStream" uid="uid://cvd2f5wqc2b3s" path="res://Audio/Flappy_Chungus.ogg" id="6_2pltu"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yx7mw"]
 normal = Vector2(0, 1)
@@ -41,3 +42,7 @@ position = Vector2(-46, 320)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="game loop/killzone" unique_id=515883339]
 shape = SubResource("WorldBoundaryShape2D_rli2t")
+
+[node name="musicforplaying" type="AudioStreamPlayer2D" parent="game loop" unique_id=1515594770]
+stream = ExtResource("6_2pltu")
+bus = &"music"
