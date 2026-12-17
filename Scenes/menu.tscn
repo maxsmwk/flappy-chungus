@@ -3,29 +3,9 @@
 [ext_resource type="FontFile" uid="uid://dkd1es1jur1jf" path="res://Graphics/Text/PermanentMarker-Regular.ttf" id="1_158mb"]
 [ext_resource type="Texture2D" uid="uid://w4uyk01r8llu" path="res://Graphics/Sprites/flappychungusmenubackground.png" id="2_wwsa2"]
 [ext_resource type="Script" uid="uid://dbp6hduvwkout" path="res://Scripts/menu.gd" id="3_jsrd8"]
-[ext_resource type="Texture2D" uid="uid://di4lyfy8ndfr" path="res://Graphics/Buttons/playbutton.png" id="4_wbdvm"]
-
-[sub_resource type="GDScript" id="GDScript_q3rjx"]
-script/source = "extends Sprite2D
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lbqy2"]
-radius = 148.12346
-height = 601.64417
-
-[sub_resource type="GDScript" id="GDScript_6swd7"]
 
 [node name="menu" type="Node2D" unique_id=1925802153]
+script = ExtResource("3_jsrd8")
 
 [node name="Label" type="Label" parent="." unique_id=438992840]
 offset_left = -144.0
@@ -43,22 +23,25 @@ position = Vector2(-1.4999352, 2.000023)
 scale = Vector2(3.79868, 1.9404764)
 texture = ExtResource("2_wwsa2")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=801498108]
-script = ExtResource("3_jsrd8")
-
-[node name="playbutton" type="Sprite2D" parent="StaticBody2D" unique_id=1111726602]
-position = Vector2(2.1009163e-07, 2.0648751e-07)
-scale = Vector2(0.378063, 0.35569194)
-texture = ExtResource("4_wbdvm")
-script = SubResource("GDScript_q3rjx")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1781074066]
-position = Vector2(2.1009163e-07, 2.0648751e-07)
-rotation = 1.5707964
-scale = Vector2(0.378063, 0.35569194)
-shape = SubResource("CapsuleShape2D_lbqy2")
-script = SubResource("GDScript_6swd7")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1195146187]
 
-[connection signal="mouse_entered" from="StaticBody2D" to="StaticBody2D" method="_on_mouse_entered"]
+[node name="play" type="Button" parent="." unique_id=1827640512]
+offset_left = -110.0
+offset_top = -33.0
+offset_right = 109.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("1_158mb")
+theme_override_font_sizes/font_size = 28
+text = "Play"
+
+[node name="quit" type="Button" parent="." unique_id=374963520]
+offset_left = -110.0
+offset_top = 139.0
+offset_right = 109.0
+offset_bottom = 238.0
+theme_override_fonts/font = ExtResource("1_158mb")
+theme_override_font_sizes/font_size = 28
+text = "Quit"
+
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

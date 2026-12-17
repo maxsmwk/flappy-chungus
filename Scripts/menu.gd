@@ -1,14 +1,13 @@
-extends StaticBody2D
+extends Node2D
 
 
-@onready var menu: Node2D = $".."
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	input_pickable = true
-	
 
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("click"):
-		menu.hide()
-		
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_play_pressed() -> void:
+	print('clicked')
+	get_tree().change_scene_to_file('"res://main_game.tscn"')
+	queue_free()

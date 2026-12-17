@@ -1,7 +1,6 @@
-[gd_scene format=3 uid="uid://b8na031f0ywr1"]
+[gd_scene format=3 uid="uid://dcjdmbi36yfvx"]
 
 [ext_resource type="Script" uid="uid://dhxrxbip3c366" path="res://Scripts/game_loop.gd" id="1_6bm6p"]
-[ext_resource type="PackedScene" uid="uid://pwn4rcobepog" path="res://Scenes/menu.tscn" id="1_dugkq"]
 [ext_resource type="PackedScene" uid="uid://bbeyoks4jwe43" path="res://Scenes/fancy_chungus.tscn" id="1_yx7mw"]
 [ext_resource type="Texture2D" uid="uid://cklkkmknnysbv" path="res://Graphics/Sprites/citybackground.jpg" id="2_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="3_ykeeq"]
@@ -14,8 +13,6 @@ distance = -1.0
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rli2t"]
 
 [node name="Main Game" type="Node2D" unique_id=206243368]
-
-[node name="menu" parent="." unique_id=1925802153 instance=ExtResource("1_dugkq")]
 
 [node name="game loop" type="Node2D" parent="." unique_id=1436681928]
 script = ExtResource("1_6bm6p")

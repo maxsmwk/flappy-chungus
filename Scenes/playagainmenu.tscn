@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://7r06p4fmmf5x"]
+
+[ext_resource type="FontFile" uid="uid://dkd1es1jur1jf" path="res://Graphics/Text/PermanentMarker-Regular.ttf" id="1_2tdly"]
+[ext_resource type="Texture2D" uid="uid://w4uyk01r8llu" path="res://Graphics/Sprites/flappychungusmenubackground.png" id="2_4pmes"]
+[ext_resource type="Script" uid="uid://cfvagdtejw47p" path="res://Scripts/playagainmenu.gd" id="3_2tdly"]
+[ext_resource type="Texture2D" uid="uid://j0h3a3tp6cut" path="res://Graphics/Buttons/playagain.png" id="4_4pmes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xqgb1"]
+size = Vector2(281.6933, 550.44763)
+
+[node name="playagainmenu" type="Node2D" unique_id=1925802153]
+
+[node name="Label" type="Label" parent="." unique_id=438992840]
+offset_left = -179.0
+offset_top = -161.0
+offset_right = 223.0
+offset_bottom = -103.0
+theme_override_fonts/font = ExtResource("1_2tdly")
+theme_override_font_sizes/font_size = 40
+text = "you died! play again?"
+metadata/_edit_use_anchors_ = true
+
+[node name="backgroundmenu" type="Sprite2D" parent="." unique_id=880594425]
+z_index = -1
+position = Vector2(-1.4999352, 2.000023)
+scale = Vector2(3.79868, 1.9404764)
+texture = ExtResource("2_4pmes")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=801498108]
+script = ExtResource("3_2tdly")
+
+[node name="playbutton" type="Sprite2D" parent="StaticBody2D" unique_id=1111726602]
+position = Vector2(2.1009163e-07, 2.0648751e-07)
+scale = Vector2(0.378063, 0.35569194)
+texture = ExtResource("4_4pmes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1781074066]
+position = Vector2(2, -5)
+rotation = -1.7709925
+scale = Vector2(0.37806296, 0.35569194)
+shape = SubResource("RectangleShape2D_xqgb1")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1195146187]
+
+[connection signal="mouse_entered" from="StaticBody2D" to="StaticBody2D" method="_on_mouse_entered"]
