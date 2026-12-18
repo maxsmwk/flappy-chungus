@@ -19,6 +19,7 @@ var sprite_height1: float
 var sprite_height2: float 
 var y_coord_for_gap: float
 var add_to_y_coord: float
+var lower_rect 
 
 
 const SPRITE_WIDTH = 601.0
@@ -27,6 +28,7 @@ const MAX_GAP = 473.0
 const MIN_GAP = 230.0
 
 func _ready() -> void:
+
 	_on_generate()
 	
 func _on_generate() -> void:
@@ -47,27 +49,30 @@ func _on_generate() -> void:
 	#GET AND SET Y
 	y_coord_for_gap = gap_height/2
 	add_to_y_coord = rect_height1/2
-	upper_sprite.position.y = y_coord_for_gap + add_to_y_coord
-	upper_collision_rect.position.y = y_coord_for_gap + add_to_y_coord
-	lower_sprite.position.y = -y_coord_for_gap - add_to_y_coord
-	lower_collision_rect.position.y = -y_coord_for_gap - add_to_y_coord
+	upper_sprite.position.y = -y_coord_for_gap - add_to_y_coord
+	upper_collision_rect.position.y = -y_coord_for_gap - add_to_y_coord
+	lower_sprite.position.y = y_coord_for_gap + add_to_y_coord
+	lower_collision_rect.position.y = y_coord_for_gap + add_to_y_coord
 	#SET UPPER WIDTHS AND HEIGHTS
 	
 	#UPPER
 	upper_sprite.scale.x = sprite_width
 	upper_sprite.scale.y = sprite_height1
 	upper_collision_rect.shape.size = Vector2(rect_width, rect_height1)
-	
-	#LOWER
+	if upper_collision_rect.shape.size.x == rect_width:
+		print('check x')
+	if upper_collision_rect.shape.size.y == rect_height1:
+		print('check y')
+	else:
+		print(upper_collision_rect.shape.size.y)
+		print(rect_height1)
+	#lower
 	lower_sprite.scale.x = sprite_width
 	lower_sprite.scale.y = sprite_height2
 	lower_collision_rect.shape.size = Vector2(rect_width, rect_height2)
-	if lower_collision_rect.shape.size.x == rect_width:
-		print('check x')
-	print(lower_collision_rect.shape.size.y)
-	if lower_collision_rect.shape.size.y == rect_height2:
-		print('check y')
-	
+
+
+
 
 	
 "
@@ -91,7 +96,6 @@ scale = Vector2(0.4317804, 0.39877838)
 texture = ExtResource("2_rvx1i")
 
 [node name="upper_collision_rect" type="CollisionShape2D" parent="killzone_upper" unique_id=1082587169]
-scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_a6yce")
 
 [node name="killzone_lower" parent="." unique_id=2036724819 instance=ExtResource("1_2p81s")]
