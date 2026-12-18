@@ -1,7 +1,8 @@
 extends Node2D
 
+@onready var spawn_obj_zone: Area2D = $spawn_obj_zone
+@onready var obstacle: Node2D = $spawn_obj_zone/Obstacle
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
@@ -9,4 +10,4 @@ func _ready() -> void:
 
 
 func _on_detect_obst_area_entered(area: Area2D) -> void:
-	pass # Replace with function body.
+	spawn_obj_zone.spawn_obst()

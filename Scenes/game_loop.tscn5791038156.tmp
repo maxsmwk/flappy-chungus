@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dcjdmbi36yfvx"]
+
+[ext_resource type="Script" uid="uid://dhxrxbip3c366" path="res://Scripts/game_loop.gd" id="1_af5am"]
+[ext_resource type="PackedScene" uid="uid://bbeyoks4jwe43" path="res://Scenes/fancy_chungus.tscn" id="1_yx7mw"]
+[ext_resource type="Texture2D" uid="uid://cklkkmknnysbv" path="res://Graphics/Sprites/citybackground.jpg" id="2_ykeeq"]
+[ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="3_ykeeq"]
+[ext_resource type="Script" uid="uid://ussw7074hgn" path="res://Scripts/kill_obst_zone.gd" id="5_ed4u3"]
+[ext_resource type="AudioStream" uid="uid://cvd2f5wqc2b3s" path="res://Audio/Flappy_Chungus.ogg" id="6_2pltu"]
+[ext_resource type="Script" uid="uid://dtgs7pxfx8li4" path="res://Scripts/spawn_obj_zone.gd" id="6_af5am"]
+[ext_resource type="PackedScene" uid="uid://0ad11rjd0mut" path="res://Scenes/obstacle.tscn" id="7_tf7tj"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yx7mw"]
+normal = Vector2(0, 1)
+distance = -1.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rli2t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7gwu"]
+size = Vector2(388, 1126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wb67d"]
+size = Vector2(72, 1186)
+
+[node name="game loop" type="Node2D" unique_id=1643664796]
+script = ExtResource("1_af5am")
+
+[node name="musicforplaying" type="AudioStreamPlayer2D" parent="." unique_id=1290569648]
+stream = ExtResource("6_2pltu")
+bus = &"music"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1672006927]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=551585959]
+z_index = -1
+position = Vector2(37.00006, 27)
+scale = Vector2(3.1627905, 2.5633075)
+texture = ExtResource("2_ykeeq")
+
+[node name="fancy_chungus" parent="." unique_id=1949521527 instance=ExtResource("1_yx7mw")]
+position = Vector2(-470, 0)
+
+[node name="border" type="StaticBody2D" parent="." unique_id=520759896]
+position = Vector2(-5, -324)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border" unique_id=1678766124]
+shape = SubResource("WorldBoundaryShape2D_yx7mw")
+
+[node name="killzone" parent="." unique_id=874075580 instance=ExtResource("3_ykeeq")]
+position = Vector2(-46, 320)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=2053032650]
+shape = SubResource("WorldBoundaryShape2D_rli2t")
+
+[node name="kill_obst_zone" type="Area2D" parent="." unique_id=540485956]
+position = Vector2(-845, 100)
+script = ExtResource("5_ed4u3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kill_obst_zone" unique_id=651455343]
+position = Vector2(-259, -86)
+shape = SubResource("RectangleShape2D_u7gwu")
+
+[node name="spawn_obj_zone" type="Area2D" parent="." unique_id=975393247]
+position = Vector2(846, -101)
+script = ExtResource("6_af5am")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawn_obj_zone" unique_id=1038370374]
+position = Vector2(1, 100)
+shape = SubResource("RectangleShape2D_u7gwu")
+
+[node name="Obstacle" parent="spawn_obj_zone" unique_id=924889550 instance=ExtResource("7_tf7tj")]
+
+[node name="detect_obst" type="Area2D" parent="." unique_id=2118452938]
+position = Vector2(2, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detect_obst" unique_id=1801441420]
+shape = SubResource("RectangleShape2D_wb67d")
+
+[connection signal="area_entered" from="kill_obst_zone" to="kill_obst_zone" method="_on_area_entered"]
+[connection signal="area_entered" from="detect_obst" to="." method="_on_detect_obst_area_entered"]
+[connection signal="area_entered" from="detect_obst" to="detect_obst" method="_on_area_entered"]
