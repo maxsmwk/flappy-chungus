@@ -28,7 +28,6 @@ const MAX_GAP = 473.0
 const MIN_GAP = 230.0
 
 func _ready() -> void:
-
 	_on_generate()
 	
 func _on_generate() -> void:
