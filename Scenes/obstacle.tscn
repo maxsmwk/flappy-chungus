@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://0ad11rjd0mut"]
+
+[ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="1_2p81s"]
+[ext_resource type="Texture2D" uid="uid://xu4ot66fyx0m" path="res://Graphics/Sprites/ugandaknucklessprite.png" id="2_rvx1i"]
+
+[sub_resource type="GDScript" id="GDScript_a6xnu"]
+script/source = "extends Node2D
+
+signal generate
+
+@onready var upper_sprite: Sprite2D = $killzone_upper/upper_sprite
+@onready var lower_sprite: Sprite2D = $killzone/lower_sprite
+@onready var upper_collision_rect: CollisionShape2D = $killzone_upper/upper_collision_rect
+@onready var lower_collision_rect: CollisionShape2D = $killzone/lower_collision_rect
+
+
+
+func _on_generate() -> void:
+	var rect_width = randi_range(50, 250)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6yce"]
+size = Vector2(75, 183)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p763d"]
+size = Vector2(50, 20)
+
+[node name="Obstacle" type="Node2D" unique_id=924889550]
+script = SubResource("GDScript_a6xnu")
+
+[node name="killzone_upper" parent="." unique_id=874075580 instance=ExtResource("1_2p81s")]
+
+[node name="upper_sprite" type="Sprite2D" parent="killzone_upper" unique_id=225873047]
+position = Vector2(-5, -5)
+scale = Vector2(0.4317804, 0.39877838)
+texture = ExtResource("2_rvx1i")
+
+[node name="upper_collision_rect" type="CollisionShape2D" parent="killzone_upper" unique_id=1082587169]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_a6yce")
+
+[node name="killzone" parent="." unique_id=2036724819 instance=ExtResource("1_2p81s")]
+position = Vector2(205, 468)
+
+[node name="lower_collision_rect" type="CollisionShape2D" parent="killzone" unique_id=1572128885]
+shape = SubResource("RectangleShape2D_p763d")
+
+[node name="lower_sprite" type="Sprite2D" parent="killzone" unique_id=993190185]
+texture = ExtResource("2_rvx1i")
+
+[connection signal="generate" from="." to="." method="_on_generate"]

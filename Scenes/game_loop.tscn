@@ -11,6 +11,12 @@ distance = -1.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rli2t"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7gwu"]
+size = Vector2(388, 1126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wb67d"]
+size = Vector2(72, 1186)
+
 [node name="game loop" type="Node2D" unique_id=1643664796]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1672006927]
@@ -40,3 +46,23 @@ shape = SubResource("WorldBoundaryShape2D_rli2t")
 [node name="musicforplaying" type="AudioStreamPlayer2D" parent="." unique_id=1290569648]
 stream = ExtResource("6_2pltu")
 bus = &"music"
+
+[node name="kill_obst_zone" type="Area2D" parent="." unique_id=540485956]
+position = Vector2(-854, -99)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kill_obst_zone" unique_id=651455343]
+position = Vector2(1, 101)
+shape = SubResource("RectangleShape2D_u7gwu")
+
+[node name="spawn_obj_zone" type="Area2D" parent="." unique_id=975393247]
+position = Vector2(846, -101)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="spawn_obj_zone" unique_id=1038370374]
+position = Vector2(1, 101)
+shape = SubResource("RectangleShape2D_u7gwu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2118452938]
+position = Vector2(2, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1801441420]
+shape = SubResource("RectangleShape2D_wb67d")
