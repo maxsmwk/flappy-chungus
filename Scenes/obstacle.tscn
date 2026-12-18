@@ -12,18 +12,41 @@ signal generate
 @onready var lower_sprite: Sprite2D = $killzone/lower_sprite
 @onready var upper_collision_rect: CollisionShape2D = $killzone_upper/upper_collision_rect
 @onready var lower_collision_rect: CollisionShape2D = $killzone/lower_collision_rect
+var sprite_width: float
+var sprite_height1: float 
+var sprite_height2: float 
 
+const SPRITE_WIDTH = 601.0
+const SPRITE_HEIGHT = 573.0
 
 
 func _on_generate() -> void:
+	#GEN VALS
 	var rect_width = randi_range(50, 250)
+	var rect_height1 = randi_range(100, 250)
+	var rect_height2 = randi_range(100, 250)
+	sprite_width = rect_width/ SPRITE_WIDTH
+	sprite_height1 = rect_height1/ SPRITE_HEIGHT
+	sprite_height2 = rect_height2/ SPRITE_HEIGHT
+
+	
+	#SET UPPER WIDTHS AND HEIGHTS
+	
+	#UPPER
+	upper_sprite.scale = Vector2(sprite_width, sprite_height1)
+	upper_collision_rect.scale = Vector2(rect_width, rect_height1)
+	
+	#LOWER
+	lower_sprite.scale = Vector2(sprite_width, sprite_height2)
+	lower_collision_rect.scale = Vector2(rect_width, rect_height2)
+	
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a6yce"]
 size = Vector2(75, 183)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p763d"]
-size = Vector2(50, 20)
+size = Vector2(575.5, 247)
 
 [node name="Obstacle" type="Node2D" unique_id=924889550]
 script = SubResource("GDScript_a6xnu")
@@ -43,9 +66,12 @@ shape = SubResource("RectangleShape2D_a6yce")
 position = Vector2(205, 468)
 
 [node name="lower_collision_rect" type="CollisionShape2D" parent="killzone" unique_id=1572128885]
+position = Vector2(-194.75, 55.5)
 shape = SubResource("RectangleShape2D_p763d")
 
-[node name="lower_sprite" type="Sprite2D" parent="killzone" unique_id=993190185]
+[node name="lower_sprite" type="Sprite2D" parent="killzone/lower_collision_rect" unique_id=993190185]
+position = Vector2(-1.2499962, 0.49999237)
+scale = Vector2(0.27246255, 0.29188478)
 texture = ExtResource("2_rvx1i")
 
 [connection signal="generate" from="." to="." method="_on_generate"]
