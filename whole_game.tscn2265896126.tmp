@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6qmdnqmcwp7e"]
+
+[ext_resource type="Script" uid="uid://cr5tswa3ikjhj" path="res://Scripts/whole_game.gd" id="1_84srn"]
+[ext_resource type="PackedScene" uid="uid://pwn4rcobepog" path="res://Scenes/menu.tscn" id="1_s0ugl"]
+[ext_resource type="PackedScene" uid="uid://dcjdmbi36yfvx" path="res://Scenes/main_game.tscn" id="2_84srn"]
+
+[node name="whole_game" type="Node2D" unique_id=1428307188]
+script = ExtResource("1_84srn")
+
+[node name="menu" parent="." unique_id=1925802153 instance=ExtResource("1_s0ugl")]
+
+[node name="Main Game" parent="." unique_id=206243368 instance=ExtResource("2_84srn")]

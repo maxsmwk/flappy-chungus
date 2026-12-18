@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Flappy Chungus"
-run/main_scene="uid://b6qmdnqmcwp7e"
+run/main_scene="uid://pwn4rcobepog"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+WholeGame="*uid://b6qmdnqmcwp7e"
 
 [display]
 

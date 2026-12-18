@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dcjdmbi36yfvx"]
 
-[ext_resource type="Script" uid="uid://dhxrxbip3c366" path="res://Scripts/game_loop.gd" id="1_6bm6p"]
 [ext_resource type="PackedScene" uid="uid://bbeyoks4jwe43" path="res://Scenes/fancy_chungus.tscn" id="1_yx7mw"]
 [ext_resource type="Texture2D" uid="uid://cklkkmknnysbv" path="res://Graphics/Sprites/citybackground.jpg" id="2_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="3_ykeeq"]
@@ -12,34 +11,32 @@ distance = -1.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rli2t"]
 
-[node name="Main Game" type="Node2D" unique_id=206243368]
+[node name="game loop" type="Node2D" unique_id=1643664796]
 
-[node name="game loop" type="Node2D" parent="." unique_id=1436681928]
-script = ExtResource("1_6bm6p")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1672006927]
 
-[node name="Camera2D" type="Camera2D" parent="game loop" unique_id=45310948]
-
-[node name="Background" type="Sprite2D" parent="game loop" unique_id=982840348]
+[node name="Background" type="Sprite2D" parent="." unique_id=551585959]
 z_index = -1
 position = Vector2(37.00006, 27)
 scale = Vector2(3.1627905, 2.5633075)
 texture = ExtResource("2_ykeeq")
 
-[node name="fancy_chungus" parent="game loop" unique_id=1949521527 instance=ExtResource("1_yx7mw")]
+[node name="fancy_chungus" parent="." unique_id=1949521527 instance=ExtResource("1_yx7mw")]
 position = Vector2(-470, 0)
 
-[node name="border" type="StaticBody2D" parent="game loop" unique_id=605295571]
+[node name="border" type="StaticBody2D" parent="." unique_id=520759896]
 position = Vector2(-5, -324)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="game loop/border" unique_id=1640746334]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border" unique_id=1678766124]
 shape = SubResource("WorldBoundaryShape2D_yx7mw")
 
-[node name="killzone" parent="game loop" unique_id=874075580 instance=ExtResource("3_ykeeq")]
+[node name="killzone" parent="." unique_id=874075580 instance=ExtResource("3_ykeeq")]
 position = Vector2(-46, 320)
+collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="game loop/killzone" unique_id=515883339]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=2053032650]
 shape = SubResource("WorldBoundaryShape2D_rli2t")
 
-[node name="musicforplaying" type="AudioStreamPlayer2D" parent="game loop" unique_id=1515594770]
+[node name="musicforplaying" type="AudioStreamPlayer2D" parent="." unique_id=1290569648]
 stream = ExtResource("6_2pltu")
 bus = &"music"
