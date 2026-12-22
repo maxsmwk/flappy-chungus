@@ -2,7 +2,6 @@ extends Node2D
 
 
 @export var obstacle: PackedScene
-@onready var killzone: Area2D = $killzone
 @onready var timer: Timer = $Timer
 @onready var score_label: Label = $score_label
 @onready var musicforplaying: AudioStreamPlayer2D = $musicforplaying
