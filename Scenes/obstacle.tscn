@@ -9,6 +9,9 @@ size = Vector2(163.5, 2348)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_15o2q"]
 size = Vector2(163.5, 2473.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2p81s"]
+size = Vector2(20, 554)
+
 [node name="Obstacle" type="Area2D" unique_id=1031211467]
 script = ExtResource("1_2p81s")
 
@@ -23,30 +26,38 @@ position = Vector2(25.25, -1417)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_a6yce")
 
-[node name="upper_rect" type="ColorRect" parent="upper_collision_rect" unique_id=216555217]
-z_index = -1
-offset_left = -82.25
-offset_top = -1174.0
-offset_right = 81.75
-offset_bottom = 1174.0
-color = Color(1, 0.14576983, 0.15571761, 1)
-
 [node name="lower_sprite" type="Sprite2D" parent="." unique_id=993190185]
 position = Vector2(22, 305)
 scale = Vector2(0.3, 0.323)
 texture = ExtResource("2_rvx1i")
 offset = Vector2(0, 100)
 
+[node name="upper_rect" type="ColorRect" parent="." unique_id=216555217]
+z_index = -1
+offset_left = -56.999992
+offset_top = -2591.0
+offset_right = 107.00001
+offset_bottom = -243.0
+color = Color(1, 0.14576983, 0.15571761, 1)
+
 [node name="lower_collision_rect" type="CollisionShape2D" parent="." unique_id=1267734373]
 position = Vector2(25, 1484)
 shape = SubResource("RectangleShape2D_15o2q")
 
-[node name="lower_rect" type="ColorRect" parent="lower_collision_rect" unique_id=981899001]
+[node name="lower_rect" type="ColorRect" parent="." unique_id=981899001]
 z_index = -1
-offset_left = -82.0
-offset_top = -1237.0
-offset_right = 82.0
-offset_bottom = 1233.0
+offset_left = -57.0
+offset_top = 247.0
+offset_right = 107.0
+offset_bottom = 2717.0
 color = Color(1, 0.14576983, 0.15571761, 1)
 
+[node name="scorearea" type="Area2D" parent="." unique_id=1262685924]
+position = Vector2(163, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scorearea" unique_id=547447061]
+position = Vector2(-28, 10)
+shape = SubResource("RectangleShape2D_2p81s")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="scorearea" to="." method="_on_scorearea_body_entered"]

@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://ussw7074hgn" path="res://Scripts/kill_obst_zone.gd" id="5_ed4u3"]
 [ext_resource type="AudioStream" uid="uid://cvd2f5wqc2b3s" path="res://Audio/Flappy_Chungus.ogg" id="6_2pltu"]
 [ext_resource type="PackedScene" uid="uid://0ad11rjd0mut" path="res://Scenes/obstacle.tscn" id="7_tf7tj"]
+[ext_resource type="FontFile" uid="uid://dkd1es1jur1jf" path="res://Graphics/Text/PermanentMarker-Regular.ttf" id="8_af5am"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yx7mw"]
 normal = Vector2(0, 1)
@@ -57,5 +58,13 @@ shape = SubResource("RectangleShape2D_u7gwu")
 
 [node name="Timer" type="Timer" parent="." unique_id=1973126816]
 wait_time = 1.5
+
+[node name="score_label" type="Label" parent="." unique_id=1572143229]
+offset_left = 473.0
+offset_top = 10.0
+offset_right = 535.0
+offset_bottom = 34.0
+theme_override_fonts/font = ExtResource("8_af5am")
+text = "SCORE: 0"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
