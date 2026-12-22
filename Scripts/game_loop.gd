@@ -12,19 +12,16 @@ var score: int = 0
 
 const VIEWPORT_HEIGHT = 800.0
 const VIEWPORT_WIDTH = 1200
-const OBST_DELAY = 150
+const OBST_DELAY = 200
 const PIPE_RANGE = 200
-const SPEED = 200
+const SPEED = 250
 
 func _ready() -> void:
 	timer.start()
 	obst_array.clear()
 	score = 0
+	score_label.text = "SCORE: " + str(score)
 	generate_obst()
-	
-func _process(delta: float) -> void:
-	for obst in obst_array:
-		obst.position.x -= SPEED * delta
 	
 func _on_timer_timeout() -> void:
 	generate_obst()
@@ -40,7 +37,9 @@ func generate_obst():
 	obst_array.append(new_obst)
 	
 func chung_hit():
-	get_tree().change_scene_to_file("res://Scenes/menu.tscn")
+	print('obstcol')
+	get_tree().change_scene_to_file("res://Scenes/playagainmenu.tscn")
 	
 func chung_score():
 	score += 1
+	score_label.text = "SCORE: " + str(score)
