@@ -34,8 +34,9 @@ offset = Vector2(200, 175)
 
 [node name="fancy_chungus" parent="." unique_id=1949521527 instance=ExtResource("1_yx7mw")]
 position = Vector2(141, 350)
+collision_layer = 2
 
-[node name="border" type="Area2D" parent="." unique_id=468710143]
+[node name="border" type="StaticBody2D" parent="." unique_id=704140547]
 position = Vector2(493, -2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="border" unique_id=1678766124]
@@ -44,6 +45,7 @@ shape = SubResource("WorldBoundaryShape2D_yx7mw")
 [node name="killzone" parent="." unique_id=874075580 instance=ExtResource("3_ykeeq")]
 position = Vector2(532, 803)
 collision_layer = 2
+collision_mask = 2
 script = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=2053032650]
@@ -70,7 +72,6 @@ theme_override_fonts/font = ExtResource("8_af5am")
 theme_override_font_sizes/font_size = 35
 text = "SCORE: 0"
 
-[connection signal="body_entered" from="border" to="." method="_on_border_body_entered"]
 [connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]
 [connection signal="area_entered" from="kill_obst_zone" to="kill_obst_zone" method="_on_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

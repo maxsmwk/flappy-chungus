@@ -13,6 +13,7 @@ size = Vector2(163.5, 2473.5)
 size = Vector2(20, 554)
 
 [node name="Obstacle" type="Area2D" unique_id=1031211467]
+collision_mask = 2
 script = ExtResource("1_2p81s")
 
 [node name="upper_sprite" type="Sprite2D" parent="." unique_id=225873047]
@@ -54,6 +55,7 @@ color = Color(1, 0.14576983, 0.15571761, 1)
 
 [node name="scorearea" type="Area2D" parent="." unique_id=1262685924]
 position = Vector2(163, -6)
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="scorearea" unique_id=547447061]
 position = Vector2(-28, 10)
