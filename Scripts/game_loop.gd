@@ -5,6 +5,7 @@ extends Node2D
 @onready var killzone: Area2D = $killzone
 @onready var timer: Timer = $Timer
 @onready var score_label: Label = $score_label
+@onready var musicforplaying: AudioStreamPlayer2D = $musicforplaying
 
 var ground_level: float
 var obst_array: Array
@@ -21,6 +22,7 @@ func _ready() -> void:
 	obst_array.clear()
 	score = 0
 	score_label.text = "SCORE: " + str(score)
+	musicforplaying.play()
 	generate_obst()
 	
 func _on_timer_timeout() -> void:
