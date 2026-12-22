@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dhxrxbip3c366" path="res://Scripts/game_loop.gd" id="1_af5am"]
 [ext_resource type="PackedScene" uid="uid://bbeyoks4jwe43" path="res://Scenes/fancy_chungus.tscn" id="1_yx7mw"]
 [ext_resource type="Texture2D" uid="uid://cklkkmknnysbv" path="res://Graphics/Sprites/citybackground.jpg" id="2_ykeeq"]
-[ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="3_ykeeq"]
 [ext_resource type="Script" uid="uid://ussw7074hgn" path="res://Scripts/kill_obst_zone.gd" id="5_ed4u3"]
 [ext_resource type="AudioStream" uid="uid://cvd2f5wqc2b3s" path="res://Audio/Flappy_Chungus.ogg" id="6_2pltu"]
 [ext_resource type="PackedScene" uid="uid://0ad11rjd0mut" path="res://Scenes/obstacle.tscn" id="7_tf7tj"]
@@ -13,10 +12,11 @@
 normal = Vector2(0, 1)
 distance = -1.0
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rli2t"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u7gwu"]
 size = Vector2(388, 1126)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_af5am"]
+size = Vector2(1864, 20)
 
 [node name="game loop" type="Node2D" unique_id=1643664796]
 script = ExtResource("1_af5am")
@@ -42,15 +42,6 @@ position = Vector2(493, -2)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="border" unique_id=1678766124]
 shape = SubResource("WorldBoundaryShape2D_yx7mw")
 
-[node name="killzone" parent="." unique_id=874075580 instance=ExtResource("3_ykeeq")]
-position = Vector2(532, 803)
-collision_layer = 2
-collision_mask = 2
-script = null
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=2053032650]
-shape = SubResource("WorldBoundaryShape2D_rli2t")
-
 [node name="kill_obst_zone" type="Area2D" parent="." unique_id=540485956]
 position = Vector2(-450, 457)
 script = ExtResource("5_ed4u3")
@@ -72,6 +63,13 @@ theme_override_fonts/font = ExtResource("8_af5am")
 theme_override_font_sizes/font_size = 35
 text = "SCORE: 0"
 
-[connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]
+[node name="bottom" type="Area2D" parent="." unique_id=1762663462]
+position = Vector2(708, 819)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom" unique_id=1927954521]
+shape = SubResource("RectangleShape2D_af5am")
+
 [connection signal="area_entered" from="kill_obst_zone" to="kill_obst_zone" method="_on_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="bottom" to="." method="_on_bottom_body_entered"]

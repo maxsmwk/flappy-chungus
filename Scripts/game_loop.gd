@@ -46,9 +46,5 @@ func chung_score():
 	score_label.text = "SCORE: " + str(score)
 
 
-func _on_killzone_body_entered(body: Node2D) -> void:
-	chung_hit()
-
-
-func _on_border_body_entered(body: Node2D) -> void:
+func _on_bottom_body_entered(body: Node2D) -> void:
 	chung_hit()

@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://dkd1es1jur1jf" path="res://Graphics/Text/PermanentMarker-Regular.ttf" id="1_2tdly"]
 [ext_resource type="Texture2D" uid="uid://w4uyk01r8llu" path="res://Graphics/Sprites/flappychungusmenubackground.png" id="2_4pmes"]
 [ext_resource type="Script" uid="uid://dndieam1qf7ry" path="res://Scripts/playagainmenu.gd" id="3_2tdly"]
+[ext_resource type="AudioStream" uid="uid://lsjygq2mbwpf" path="res://Audio/flappy_chungus_death_music.mp3" id="4_2tdly"]
 
 [node name="playagainmenu" type="Node2D" unique_id=1925802153]
 script = ExtResource("3_2tdly")
@@ -39,6 +40,9 @@ offset_bottom = 580.0
 theme_override_fonts/font = ExtResource("1_2tdly")
 theme_override_font_sizes/font_size = 28
 text = "Quit"
+
+[node name="music" type="AudioStreamPlayer2D" parent="." unique_id=1464239035]
+stream = ExtResource("4_2tdly")
 
 [connection signal="pressed" from="play_again" to="." method="_on_play_again_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
