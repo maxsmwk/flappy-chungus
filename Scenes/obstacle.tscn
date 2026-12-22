@@ -30,12 +30,6 @@ const SPRITE_HEIGHT = 573.0
 const MAX_GAP = 473.0
 const MIN_GAP = 230.0
 const SPEED = 200
-
-func _ready() -> void:
-	generate()
-	
-func unloaded():
-	loaded = false
 	
 func generate() -> void:
 	#GEN VALS
@@ -49,7 +43,6 @@ func generate() -> void:
 
 	#GAP RECT
 	collision_gap.shape.size.x = rect_width
-	print(collision_gap.shape.size.x)
 	collision_gap.shape.size.y = gap_height
 	
 	#GET AND SET Y
@@ -65,21 +58,15 @@ func generate() -> void:
 	upper_sprite.scale.x = sprite_width
 	upper_sprite.scale.y = sprite_height1
 	upper_collision_rect.shape.size = Vector2(rect_width, rect_height1)
-	if upper_collision_rect.shape.size.x == rect_width:
-		print('check x')
-	if upper_collision_rect.shape.size.y == rect_height1:
-		print('check y')
-	else:
-		print(upper_collision_rect.shape.size.y)
-		print(rect_height1)
+
 	#lower
 	lower_sprite.scale.x = sprite_width
 	lower_sprite.scale.y = sprite_height2
 	lower_collision_rect.shape.size = Vector2(rect_width, rect_height2)
 
 func _physics_process(delta: float) -> void:
-	if loaded:
-	#GAP	
+	if is_instance_valid(obstacle):
+		#GAP	
 		gap_indicator.position.x -= SPEED * delta
 	
 	#LOWER MOVES
@@ -125,7 +112,3 @@ shape = SubResource("RectangleShape2D_p763d")
 
 [node name="collision_gap" type="CollisionShape2D" parent="gap_indicator" unique_id=2105162415]
 shape = SubResource("RectangleShape2D_2p81s")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1854805081]
-position = Vector2(0, -2)
-scale = Vector2(3, 3)

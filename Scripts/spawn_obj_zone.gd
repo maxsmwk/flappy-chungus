@@ -13,3 +13,6 @@ func spawn_obst():
 	new_obst.position = Vector2(0, 0)
 	
 	add_child(new_obst)
+	
+	new_obst.generate()
+	print('newobst generated')
