@@ -2,34 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dhxrxbip3c366" path="res://Scripts/game_loop.gd" id="1_af5am"]
 [ext_resource type="PackedScene" uid="uid://bbeyoks4jwe43" path="res://Scenes/fancy_chungus.tscn" id="1_yx7mw"]
-[ext_resource type="Texture2D" uid="uid://xu4ot66fyx0m" path="res://Graphics/Sprites/ugandaknucklessprite.png" id="2_af5am"]
 [ext_resource type="Texture2D" uid="uid://cklkkmknnysbv" path="res://Graphics/Sprites/citybackground.jpg" id="2_ykeeq"]
 [ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="3_ykeeq"]
 [ext_resource type="Script" uid="uid://ussw7074hgn" path="res://Scripts/kill_obst_zone.gd" id="5_ed4u3"]
 [ext_resource type="AudioStream" uid="uid://cvd2f5wqc2b3s" path="res://Audio/Flappy_Chungus.ogg" id="6_2pltu"]
-
-[sub_resource type="GDScript" id="GDScript_a6xnu"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_a6yce"]
-size = Vector2(163.5, 666)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_15o2q"]
-size = Vector2(163.5, 661)
-
-[sub_resource type="PackedScene" id="PackedScene_ed4u3"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [],
-"names": PackedStringArray("Obstacle", "script", "Area2D", "upper_sprite", "scale", "texture", "offset", "Sprite2D", "upper_collision_rect", "position", "shape", "CollisionShape2D", "lower_sprite", "lower_collision_rect"),
-"node_count": 5,
-"node_ids": PackedInt32Array(1031211467, 225873047, 1082587169, 993190185, 1267734373),
-"node_paths": [],
-"nodes": PackedInt32Array(-1, -1, 2, 0, -1, 1, 1, 0, 0, 0, 0, 7, 3, -1, 3, 4, 1, 5, 2, 6, 3, 0, 0, 0, 11, 8, -1, 2, 9, 4, 10, 5, 0, 0, 0, 7, 12, -1, 4, 9, 6, 4, 7, 5, 2, 6, 8, 0, 0, 0, 11, 13, -1, 2, 9, 9, 10, 10, 0),
-"variants": [SubResource("GDScript_a6xnu"), Vector2(0.2, 0.185), ExtResource("2_af5am"), Vector2(0, -400), Vector2(3, -75), SubResource("RectangleShape2D_a6yce"), Vector2(0, -1), Vector2(0.2, 0.215), Vector2(0, 400), Vector2(3.5, 87), SubResource("RectangleShape2D_15o2q")],
-"version": 3
-}
+[ext_resource type="PackedScene" uid="uid://0ad11rjd0mut" path="res://Scenes/obstacle.tscn" id="7_tf7tj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yx7mw"]
 normal = Vector2(0, 1)
@@ -42,7 +19,7 @@ size = Vector2(388, 1126)
 
 [node name="game loop" type="Node2D" unique_id=1643664796]
 script = ExtResource("1_af5am")
-obstacle = SubResource("PackedScene_ed4u3")
+obstacle = ExtResource("7_tf7tj")
 
 [node name="musicforplaying" type="AudioStreamPlayer2D" parent="." unique_id=1290569648]
 stream = ExtResource("6_2pltu")

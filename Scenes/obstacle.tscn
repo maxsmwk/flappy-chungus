@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0ad11rjd0mut"]
 
-[ext_resource type="Script" uid="uid://cexwffhil7ogi" path="res://Scripts/obst.gd" id="1_2p81s"]
+[ext_resource type="Script" uid="uid://dattv1pa68rc4" path="res://Scripts/obstacle.gd" id="1_2p81s"]
 [ext_resource type="Texture2D" uid="uid://xu4ot66fyx0m" path="res://Graphics/Sprites/ugandaknucklessprite.png" id="2_rvx1i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a6yce"]
@@ -13,38 +13,40 @@ size = Vector2(163.5, 2473.5)
 script = ExtResource("1_2p81s")
 
 [node name="upper_sprite" type="Sprite2D" parent="." unique_id=225873047]
-position = Vector2(18.999998, 0.99999994)
+position = Vector2(18.999998, -295.99997)
 scale = Vector2(0.3, 0.278)
 texture = ExtResource("2_rvx1i")
-offset = Vector2(0, -1200)
-
-[node name="upper_rect" type="ColorRect" parent="." unique_id=216555217]
-z_index = -1
-offset_left = -57.0
-offset_top = -2598.0
-offset_right = 107.0
-offset_bottom = -250.0
-color = Color(1, 0.14576983, 0.15571761, 1)
+offset = Vector2(0, -100)
 
 [node name="upper_collision_rect" type="CollisionShape2D" parent="." unique_id=1082587169]
-position = Vector2(25.25, -1424)
+position = Vector2(25.25, -1417)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_a6yce")
 
+[node name="upper_rect" type="ColorRect" parent="upper_collision_rect" unique_id=216555217]
+z_index = -1
+offset_left = -82.25
+offset_top = -1174.0
+offset_right = 81.75
+offset_bottom = 1174.0
+color = Color(1, 0.14576983, 0.15571761, 1)
+
 [node name="lower_sprite" type="Sprite2D" parent="." unique_id=993190185]
-position = Vector2(22, -35)
+position = Vector2(22, 305)
 scale = Vector2(0.3, 0.323)
 texture = ExtResource("2_rvx1i")
-offset = Vector2(0, 1200)
+offset = Vector2(0, 100)
 
 [node name="lower_collision_rect" type="CollisionShape2D" parent="." unique_id=1267734373]
-position = Vector2(27, 1497)
+position = Vector2(25, 1484)
 shape = SubResource("RectangleShape2D_15o2q")
 
-[node name="lower_rect" type="ColorRect" parent="." unique_id=981899001]
+[node name="lower_rect" type="ColorRect" parent="lower_collision_rect" unique_id=981899001]
 z_index = -1
-offset_left = -55.0
-offset_top = 260.0
-offset_right = 109.0
-offset_bottom = 2730.0
+offset_left = -82.0
+offset_top = -1237.0
+offset_right = 82.0
+offset_bottom = 1233.0
 color = Color(1, 0.14576983, 0.15571761, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
