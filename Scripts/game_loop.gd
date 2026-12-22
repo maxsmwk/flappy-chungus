@@ -37,9 +37,16 @@ func generate_obst():
 	obst_array.append(new_obst)
 	
 func chung_hit():
-	print('obstcol')
 	get_tree().change_scene_to_file("res://Scenes/playagainmenu.tscn")
 	
 func chung_score():
 	score += 1
 	score_label.text = "SCORE: " + str(score)
+
+
+func _on_killzone_body_entered(body: Node2D) -> void:
+	chung_hit()
+
+
+func _on_border_body_entered(body: Node2D) -> void:
+	chung_hit()

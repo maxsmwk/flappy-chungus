@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="3_ykeeq"]
 [ext_resource type="Script" uid="uid://ussw7074hgn" path="res://Scripts/kill_obst_zone.gd" id="5_ed4u3"]
 [ext_resource type="AudioStream" uid="uid://cvd2f5wqc2b3s" path="res://Audio/Flappy_Chungus.ogg" id="6_2pltu"]
-[ext_resource type="Script" uid="uid://cutmih6svlj47" path="res://Scripts/border.gd" id="6_tf7tj"]
 [ext_resource type="PackedScene" uid="uid://0ad11rjd0mut" path="res://Scenes/obstacle.tscn" id="7_tf7tj"]
 [ext_resource type="FontFile" uid="uid://dkd1es1jur1jf" path="res://Graphics/Text/PermanentMarker-Regular.ttf" id="8_af5am"]
 
@@ -38,7 +37,6 @@ position = Vector2(141, 350)
 
 [node name="border" type="Area2D" parent="." unique_id=468710143]
 position = Vector2(493, -2)
-script = ExtResource("6_tf7tj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="border" unique_id=1678766124]
 shape = SubResource("WorldBoundaryShape2D_yx7mw")
@@ -46,6 +44,7 @@ shape = SubResource("WorldBoundaryShape2D_yx7mw")
 [node name="killzone" parent="." unique_id=874075580 instance=ExtResource("3_ykeeq")]
 position = Vector2(532, 803)
 collision_layer = 2
+script = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=2053032650]
 shape = SubResource("WorldBoundaryShape2D_rli2t")
@@ -71,6 +70,7 @@ theme_override_fonts/font = ExtResource("8_af5am")
 theme_override_font_sizes/font_size = 35
 text = "SCORE: 0"
 
-[connection signal="body_entered" from="border" to="border" method="_on_body_entered"]
+[connection signal="body_entered" from="border" to="." method="_on_border_body_entered"]
+[connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]
 [connection signal="area_entered" from="kill_obst_zone" to="kill_obst_zone" method="_on_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

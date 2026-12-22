@@ -8,37 +8,34 @@
 script = ExtResource("3_jsrd8")
 
 [node name="Label" type="Label" parent="." unique_id=438992840]
-offset_left = -144.0
-offset_top = -171.0
-offset_right = 201.0
-offset_bottom = -113.0
+offset_left = 444.00012
+offset_top = 218.0
+offset_right = 789.0001
+offset_bottom = 276.0
 theme_override_fonts/font = ExtResource("1_158mb")
 theme_override_font_sizes/font_size = 40
 text = "Flappy Chungus"
-metadata/_edit_use_anchors_ = true
 
 [node name="backgroundmenu" type="Sprite2D" parent="." unique_id=880594425]
 z_index = -1
-position = Vector2(-1.4999352, 2.000023)
-scale = Vector2(3.79868, 1.9404764)
+position = Vector2(614.00006, 394.5)
+scale = Vector2(4.508251, 2.5863094)
 texture = ExtResource("2_wwsa2")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1195146187]
-
 [node name="play" type="Button" parent="." unique_id=1827640512]
-offset_left = -110.0
-offset_top = -33.0
-offset_right = 109.0
-offset_bottom = 66.0
+offset_left = 478.00012
+offset_top = 356.0
+offset_right = 697.0001
+offset_bottom = 455.0
 theme_override_fonts/font = ExtResource("1_158mb")
 theme_override_font_sizes/font_size = 28
 text = "Play"
 
 [node name="quit" type="Button" parent="." unique_id=374963520]
-offset_left = -110.0
-offset_top = 139.0
-offset_right = 109.0
-offset_bottom = 238.0
+offset_left = 478.00012
+offset_top = 528.0
+offset_right = 697.0001
+offset_bottom = 627.0
 theme_override_fonts/font = ExtResource("1_158mb")
 theme_override_font_sizes/font_size = 28
 text = "Quit"

@@ -8,37 +8,34 @@
 script = ExtResource("3_2tdly")
 
 [node name="Label" type="Label" parent="." unique_id=438992840]
-offset_left = -196.0
-offset_top = -158.0
-offset_right = 206.0
-offset_bottom = -100.0
+offset_left = 404.0
+offset_top = 163.0
+offset_right = 806.0
+offset_bottom = 221.0
 theme_override_fonts/font = ExtResource("1_2tdly")
 theme_override_font_sizes/font_size = 40
 text = "you died! play again?"
-metadata/_edit_use_anchors_ = true
 
 [node name="backgroundmenu" type="Sprite2D" parent="." unique_id=880594425]
 z_index = -1
-position = Vector2(-1.4999352, 2.000023)
-scale = Vector2(3.79868, 1.9404764)
+position = Vector2(600, 390.54916)
+scale = Vector2(4.178218, 2.4854116)
 texture = ExtResource("2_4pmes")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1195146187]
-
 [node name="play_again" type="Button" parent="." unique_id=1725510925]
-offset_left = -110.0
-offset_top = -33.0
-offset_right = 109.0
-offset_bottom = 66.0
+offset_left = 482.0
+offset_top = 309.0
+offset_right = 701.0
+offset_bottom = 408.0
 theme_override_fonts/font = ExtResource("1_2tdly")
 theme_override_font_sizes/font_size = 28
 text = "Play Again"
 
 [node name="quit" type="Button" parent="." unique_id=1743821351]
-offset_left = -110.0
-offset_top = 139.0
-offset_right = 109.0
-offset_bottom = 238.0
+offset_left = 482.0
+offset_top = 481.0
+offset_right = 701.0
+offset_bottom = 580.0
 theme_override_fonts/font = ExtResource("1_2tdly")
 theme_override_font_sizes/font_size = 28
 text = "Quit"
