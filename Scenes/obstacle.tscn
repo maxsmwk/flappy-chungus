@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://0ad11rjd0mut"]
 
-[ext_resource type="PackedScene" uid="uid://bo4fkppgwg60s" path="res://Scenes/killzone.tscn" id="1_2p81s"]
 [ext_resource type="Texture2D" uid="uid://xu4ot66fyx0m" path="res://Graphics/Sprites/ugandaknucklessprite.png" id="2_rvx1i"]
 
 [sub_resource type="GDScript" id="GDScript_a6xnu"]
@@ -79,36 +78,29 @@ func _physics_process(delta: float) -> void:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a6yce"]
-size = Vector2(75, 183)
+size = Vector2(119, 108.25)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p763d"]
-size = Vector2(400.75, 247)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15o2q"]
+size = Vector2(113, 120)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2p81s"]
-size = Vector2(402, 230)
-
-[node name="Obstacle" type="Node2D" unique_id=924889550]
+[node name="Obstacle" type="Area2D" unique_id=1031211467]
 script = SubResource("GDScript_a6xnu")
 
-[node name="killzone_upper" parent="." unique_id=874075580 instance=ExtResource("1_2p81s")]
-
-[node name="upper_sprite" type="Sprite2D" parent="killzone_upper" unique_id=225873047]
-scale = Vector2(0.4317804, 0.39877838)
+[node name="upper_sprite" type="Sprite2D" parent="." unique_id=225873047]
+scale = Vector2(0.2, 0.185)
 texture = ExtResource("2_rvx1i")
+offset = Vector2(0, -400)
 
-[node name="upper_collision_rect" type="CollisionShape2D" parent="killzone_upper" unique_id=1082587169]
+[node name="upper_collision_rect" type="CollisionShape2D" parent="." unique_id=1082587169]
+position = Vector2(3, -75)
 shape = SubResource("RectangleShape2D_a6yce")
 
-[node name="killzone_lower" parent="." unique_id=2036724819 instance=ExtResource("1_2p81s")]
-
-[node name="lower_sprite" type="Sprite2D" parent="killzone_lower" unique_id=993190185]
-scale = Vector2(0.27246255, 0.29188478)
+[node name="lower_sprite" type="Sprite2D" parent="." unique_id=993190185]
+position = Vector2(0, -1)
+scale = Vector2(0.2, 0.215)
 texture = ExtResource("2_rvx1i")
+offset = Vector2(0, 400)
 
-[node name="lower_collision_rect" type="CollisionShape2D" parent="killzone_lower" unique_id=1572128885]
-shape = SubResource("RectangleShape2D_p763d")
-
-[node name="gap_indicator" type="Area2D" parent="." unique_id=1696238238]
-
-[node name="collision_gap" type="CollisionShape2D" parent="gap_indicator" unique_id=2105162415]
-shape = SubResource("RectangleShape2D_2p81s")
+[node name="lower_collision_rect" type="CollisionShape2D" parent="." unique_id=1267734373]
+position = Vector2(3.5, 87)
+shape = SubResource("RectangleShape2D_15o2q")
